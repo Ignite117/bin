@@ -3,10 +3,10 @@ package bins
 import "time"
 
 type Bin struct {
-	id        string
-	private   bool
-	createdAt time.Time
-	name      string
+	Id        string
+	Private   bool
+	CreatedAt time.Time
+	Name      string
 }
 type BinList struct {
 	list []Bin
@@ -14,10 +14,10 @@ type BinList struct {
 
 func NewBin(id, name string, private bool) (*Bin, error) {
 	return &Bin{
-		id:        id,
-		private:   private,
-		createdAt: time.Now(),
-		name:      name,
+		Id:        id,
+		Private:   private,
+		CreatedAt: time.Now(),
+		Name:      name,
 	}, nil
 }
 func NewBinList() (*BinList, error) {
