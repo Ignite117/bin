@@ -3,13 +3,13 @@ package bins
 import "time"
 
 type Bin struct {
-	Id        string
-	Private   bool
-	CreatedAt time.Time
-	Name      string
+	Id        string    `json:"id"`
+	Private   bool      `json:"private"`
+	CreatedAt time.Time `json:"createdAt"`
+	Name      string    `json:"name"`
 }
 type BinList struct {
-	list []Bin
+	List []Bin `json:"list"`
 }
 
 func NewBin(id, name string, private bool) (*Bin, error) {

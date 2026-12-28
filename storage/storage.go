@@ -4,6 +4,7 @@ import (
 	"3-bin/bins"
 	"3-bin/file"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 )
@@ -20,11 +21,17 @@ func WriteBinList(binlist *bins.BinList) {
 		return
 	}
 }
-func ReadBinList(name string) {
-	data, err := file.Read(name)
-	if err != nil {
-		fmt.Println(err.Error())
-		return
+func ReadBinList(name string, binlist *bins.BinList) error {
+	if file.IsJSON(name) {
+		data, err := file.Read(name)
+		if err != nil {
+			return err
+		}
+		err = json.Unmarshal(data, &binlist)
+		if err != nil {
+			return err
+		}
+		return nil
 	}
-	fmt.Println(string(data))
+	return errors.New("Файл не является JSON")
 }
