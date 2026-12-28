@@ -26,7 +26,7 @@ func ReadBinList(name string) (*bins.BinList, error) {
 		if err != nil {
 			return nil, err
 		}
-		err = json.Unmarshal(data, binlist)
+		err = json.Unmarshal(data, &binlist)
 		if err != nil {
 			return nil, err
 		}
