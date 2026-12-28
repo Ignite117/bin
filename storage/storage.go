@@ -5,33 +5,32 @@ import (
 	"3-bin/file"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"os"
 )
 
-func WriteBinList(binlist *bins.BinList) {
+func WriteBinList(name string, binlist *bins.BinList) error {
 	data, err := json.Marshal(binlist)
 	if err != nil {
-		fmt.Println("Не удалось преобразовать в JSON")
-		return
+		return errors.New("Не удалось преобразовать в JSON")
 	}
-	err = os.WriteFile("storage.json", data, 0644)
+	err = os.WriteFile(name, data, 0644)
 	if err != nil {
-		fmt.Println("Не удалось провести запись в файл")
-		return
+		return errors.New("Не удалось провести запись в файл")
 	}
+	return nil
 }
-func ReadBinList(name string, binlist *bins.BinList) error {
+func ReadBinList(name string) (*bins.BinList, error) {
+	var binlist bins.BinList
 	if file.IsJSON(name) {
 		data, err := file.Read(name)
 		if err != nil {
-			return err
+			return nil, err
 		}
-		err = json.Unmarshal(data, &binlist)
+		err = json.Unmarshal(data, binlist)
 		if err != nil {
-			return err
+			return nil, err
 		}
-		return nil
+		return &binlist, nil
 	}
-	return errors.New("Файл не является JSON")
+	return nil, errors.New("Файл не является JSON")
 }
